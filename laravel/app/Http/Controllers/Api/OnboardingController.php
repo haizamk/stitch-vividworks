@@ -59,10 +59,6 @@ class OnboardingController extends Controller
                 'starts_at' => now(),
             ]);
 
-            if ($request = request()) {
-                $request->session()->put('tenant_id', $tenant->id);
-            }
-
             return $tenant;
         });
 
