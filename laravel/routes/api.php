@@ -33,7 +33,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/logout', LogoutController::class);
     Route::post('/email/verification-notification', ResendVerificationController::class)
         ->middleware('throttle:6,1');
-    Route::post('/onboarding', OnboardingController::class)->middleware('throttle:12,1');
+    Route::post('/onboarding', OnboardingController::class)
+        ->middleware(['verified', 'throttle:12,1']);
     Route::post('/projects', StoreProjectController::class)
         ->middleware(['verified', 'throttle:12,1']);
 });

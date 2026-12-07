@@ -7,8 +7,8 @@ use App\Models\User;
 
 final class PersonalTenantResolver
 {
-  public function forUser(User $user): ?Tenant
-  {
+    public function forUser(User $user): ?Tenant
+    {
         return Tenant::query()
             ->whereHas('memberships', fn ($q) => $q->where('user_id', $user->id))
             ->orderBy('created_at')
